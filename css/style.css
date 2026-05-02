@@ -1,0 +1,276 @@
+/*
+  ==================================================
+  HarfX Stylesheet Documentation
+  ==================================================
+  الهدف من هذا الملف:
+  - تعريف الهوية البصرية للموقع في الوضع الداكن والفاتح.
+  - تحسين قابلية القراءة وتجربة الاستخدام على الجوال وسطح المكتب.
+  - تنسيق العناصر الخاصة بالمشروع فوق Bootstrap بدون كسر أنماطه الأساسية.
+*/
+
+/*
+  --------------------------------------------------
+  1) Design Tokens (CSS Variables)
+  --------------------------------------------------
+  متغيرات الألوان تساعد على:
+  - توحيد الألوان في كل المكونات.
+  - تسهيل تعديل الثيم لاحقًا من مكان واحد.
+*/
+:root {
+  --bg-dark-1: #1e1e2f;
+  --bg-dark-2: #2b2b40;
+  --card-dark: #2a2a3d;
+  --text-dark: #ffffff;
+  --list-dark: #191929;
+
+  --bg-light: #f5f5f5;
+  --card-light: #ffffff;
+  --text-light: #111111;
+  --list-light: #ececf4;
+}
+
+/*
+  --------------------------------------------------
+  2) Global Layout
+  --------------------------------------------------
+  إعدادات عامة على مستوى الصفحة:
+  - خط افتراضي واضح.
+  - اتجاه RTL لدعم العربية.
+  - خلفية متدرجة متناسقة مع هوية HarfX.
+*/
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  direction: rtl;
+  background: linear-gradient(135deg, var(--bg-dark-1), var(--bg-dark-2));
+  color: var(--text-dark);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/*
+  ضبط عرض الحاوية الرئيسية لمنع التمدد الزائد على الشاشات الكبيرة.
+*/
+.container {
+  max-width: 920px;
+}
+
+/*
+  --------------------------------------------------
+  3) Header Section
+  --------------------------------------------------
+  `.harfx-header` يحتوي العنوان وزر تبديل الثيم.
+*/
+.harfx-header {
+  color: var(--text-dark);
+}
+
+/*
+  حركة انتقال ناعمة لزر تبديل الثيم.
+*/
+.harfx-header button {
+  transition: all 0.2s ease;
+}
+
+/*
+  --------------------------------------------------
+  4) Main Card
+  --------------------------------------------------
+  البطاقة الأساسية التي تضم أدوات التحويل.
+*/
+.harfx-card {
+  background: var(--card-dark);
+  border-radius: 16px;
+  border: none;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.26) !important;
+}
+
+/*
+  صندوق الوصف أعلى البطاقة.
+*/
+.alert-info {
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 14px;
+  backdrop-filter: blur(4px);
+}
+
+/*
+  --------------------------------------------------
+  5) Textareas
+  --------------------------------------------------
+  تنسيق موحد لحقل الإدخال والإخراج.
+*/
+textarea {
+  min-height: 140px;
+  font-size: 16px;
+  border-radius: 10px !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/*
+  إبراز الحقل أثناء التركيز لتجربة إدخال أفضل.
+*/
+textarea:focus {
+  box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.18) !important;
+}
+
+/*
+  حقل الإخراج للقراءة فقط، لذا نخفض الشفافية قليلًا لإيضاح حالته.
+*/
+#output[readonly] {
+  opacity: 0.96;
+}
+
+/*
+  --------------------------------------------------
+  6) Buttons & Badges
+  --------------------------------------------------
+  تحسين اتساق الأزرار (حواف، وزن خط، حركة hover).
+*/
+.btn {
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+/*
+  ضبط حجم الأيقونات داخل الأزرار.
+*/
+.btn i {
+  font-size: 0.95rem;
+}
+
+/*
+  تأثير رفع خفيف عند المرور بالمؤشر.
+*/
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+/*
+  إرجاع الزر لموضعه الطبيعي عند الضغط.
+*/
+.btn:active {
+  transform: translateY(0);
+}
+
+/*
+  شارة الحالة (الوضع الحالي للتحويل).
+*/
+.badge {
+  border-radius: 999px;
+  padding: 0.45rem 0.75rem;
+}
+
+/*
+  --------------------------------------------------
+  7) Saved Items List
+  --------------------------------------------------
+  عناصر النصوص المحفوظة في LocalStorage.
+*/
+.list-group-item {
+  background: var(--list-dark);
+  color: var(--text-dark);
+  border: none;
+  margin-bottom: 6px;
+  border-radius: 10px !important;
+  padding: 0.7rem 0.85rem;
+}
+
+/*
+  --------------------------------------------------
+  8) Footer
+  --------------------------------------------------
+  تباين مناسب للفوتر في الوضع الداكن.
+*/
+footer {
+  color: var(--text-dark);
+  border-top-color: #555 !important;
+}
+
+/*
+  Bootstrap `.text-muted` قد يكون باهتًا جدًا في الداكن،
+  لذلك نعيد تعريفه داخل الفوتر لتحسين القراءة.
+*/
+footer .text-muted {
+  color: #d6d9e6 !important;
+}
+
+/*
+  --------------------------------------------------
+  9) Light Theme Overrides
+  --------------------------------------------------
+  هذه القواعد تُفعَّل عند إضافة class `light-mode` على body.
+*/
+.light-mode {
+  background: var(--bg-light);
+  color: var(--text-light);
+}
+
+.light-mode .harfx-header {
+  color: var(--text-light);
+}
+
+.light-mode .harfx-header button {
+  color: #333 !important;
+  background-color: #e0e0e0 !important;
+  border-color: #999 !important;
+}
+
+.light-mode .harfx-card {
+  background: var(--card-light);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08) !important;
+}
+
+.light-mode .alert-info {
+  border-color: rgba(0, 0, 0, 0.08);
+}
+
+.light-mode textarea {
+  background: #fff;
+  color: #000;
+}
+
+.light-mode .list-group-item {
+  background: var(--list-light);
+  color: #000;
+}
+
+.light-mode footer {
+  color: #333;
+  border-top-color: #ccc !important;
+}
+
+.light-mode footer .text-muted {
+  color: #6c757d !important;
+}
+
+/*
+  --------------------------------------------------
+  10) Responsive Rules
+  --------------------------------------------------
+  تعديلات للشاشات الصغيرة (<= 576px):
+  - هوامش أفضل.
+  - محاذاة مناسبة للأزرار.
+  - تصغير العنوان لتفادي الالتفاف غير المرغوب.
+*/
+@media (max-width: 576px) {
+  .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .d-flex.justify-content-between {
+    justify-content: center !important;
+  }
+
+  .harfx-header {
+    gap: 0.8rem;
+  }
+
+  .harfx-header h1 {
+    font-size: 1.2rem;
+  }
+
+  .btn {
+    min-width: 104px;
+  }
+}

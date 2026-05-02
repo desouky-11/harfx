@@ -1,0 +1,190 @@
+<!doctype html>
+<!--
+  ==================================================================
+  HarfX HTML Structure Documentation
+  ==================================================================
+  هذا الملف يعرّف الهيكل الكامل للواجهة:
+  - الرأس (العنوان + تبديل الثيم)
+  - منطقة الإدخال/الإخراج
+  - أزرار التحكم في التحويل
+  - قائمة النصوص المحفوظة
+  - الفوتر والتنبيهات
+-->
+<html lang="ar" dir="rtl">
+  <head>
+    <!-- ترميز UTF-8 لدعم العربية بشكل صحيح -->
+    <meta charset="UTF-8" />
+
+    <!-- يجعل التصميم متجاوبًا على الجوال -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- عنوان الصفحة في تبويب المتصفح -->
+    <title>HarfX | مصحح لوحة المفاتيح</title>
+
+    <!-- Bootstrap CSS: شبكة، أزرار، مكونات جاهزة -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap Icons: الأيقونات المستخدمة في الأزرار والعناوين -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+
+    <!-- ملف التنسيقات المخصص للمشروع -->
+    <link rel="stylesheet" href="css/style.css" />
+
+    <!-- أيقونة الموقع (Favicon) من مجلد image -->
+    <link rel="icon" type="image/svg+xml" href="image/favicon.svg" />
+  </head>
+
+  <body>
+    <!--
+      الحاوية الرئيسية للمحتوى.
+      py-4: مسافة عمودية مريحة أعلى وأسفل المحتوى.
+    -->
+    <div class="container py-4">
+      <!-- Header: اسم التطبيق + زر تبديل الثيم -->
+      <div class="harfx-header d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h3 m-0" data-bs-toggle="tooltip" data-bs-placement="bottom" title="HarfX Keyboard Fixer">
+          <i class="bi bi-keyboard-fill me-2"></i>HarfX | مصحح الكتابة
+        </h1>
+
+        <!-- زر التبديل بين الوضع الداكن والفاتح -->
+        <button
+          id="themeToggle"
+          class="btn btn-outline-light btn-sm"
+          type="button"
+          aria-label="تبديل الوضع الليلي والنهاري"
+          data-bs-toggle="tooltip"
+          data-bs-placement="bottom"
+          title="تبديل الثيم"
+        >
+          <i id="themeIcon" class="bi bi-moon"></i>
+        </button>
+      </div>
+
+      <!-- وصف سريع لفكرة الأداة -->
+      <div class="alert alert-info mb-4" role="alert" data-bs-toggle="tooltip" data-bs-placement="top" title="شرح سريع لفكرة الأداة">
+        <p class="mb-0">
+          إذا كتبت بالنمط الخطأ للكيبورد (عربي بدل إنجليزي أو العكس)،
+          الصق النص هنا وسيتم تحويله حسب أماكن المفاتيح.
+        </p>
+      </div>
+
+      <!-- البطاقة الرئيسية التي تضم كل عناصر التحويل -->
+      <div class="card harfx-card shadow-lg p-3">
+        <!-- Label + Input Textarea -->
+        <label for="input" class="form-label" data-bs-toggle="tooltip" data-bs-placement="top" title="أدخل النص قبل التحويل">النص الأصلي</label>
+        <textarea
+          id="input"
+          class="form-control mb-3"
+          placeholder="اكتب أو الصق النص هنا..."
+          aria-label="النص الأصلي"
+          data-bs-toggle="tooltip"
+          data-bs-placement="top"
+          title="يمكنك الكتابة أو اللصق هنا"
+        ></textarea>
+
+        <!-- أزرار التحويل الأساسية -->
+        <div class="text-center mb-3 d-flex flex-wrap justify-content-center gap-2">
+          <button id="btnToArabic" class="btn btn-primary" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="تحويل من إنجليزي إلى عربي">
+            <i class="bi bi-arrow-left-right me-1"></i>EN -> AR
+          </button>
+          <button id="btnToEnglish" class="btn btn-success" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="تحويل من عربي إلى إنجليزي">
+            <i class="bi bi-arrow-left-right me-1"></i>AR -> EN
+          </button>
+          <button id="btnAuto" class="btn btn-warning" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="كشف تلقائي لاتجاه التحويل">
+            <i class="bi bi-magic me-1"></i>كشف تلقائي
+          </button>
+        </div>
+
+        <!-- خيارات إضافية: تفعيل التحويل الفوري + شارة الوضع -->
+        <div class="mb-3 d-flex align-items-center justify-content-between gap-3 flex-wrap">
+          <label class="form-check form-switch m-0" data-bs-toggle="tooltip" data-bs-placement="top" title="تفعيل التحويل أثناء الكتابة مباشرة">
+            <input class="form-check-input" type="checkbox" id="realtimeToggle" />
+            <span class="form-check-label">تحويل فوري أثناء الكتابة</span>
+          </label>
+
+          <span id="modeBadge" class="badge text-bg-secondary" data-bs-toggle="tooltip" data-bs-placement="top" title="وضع التحويل الحالي">الوضع: يدوي</span>
+        </div>
+
+        <!-- Label + Output Textarea -->
+        <label for="output" class="form-label" data-bs-toggle="tooltip" data-bs-placement="top" title="الناتج بعد التصحيح">النص بعد التحويل</label>
+        <textarea
+          id="output"
+          class="form-control mb-3"
+          placeholder="الناتج يظهر هنا..."
+          aria-label="النص بعد التحويل"
+          data-bs-toggle="tooltip"
+          data-bs-placement="top"
+          title="حقل قراءة فقط للناتج"
+          readonly
+        ></textarea>
+
+        <!-- أزرار العمليات المساندة -->
+        <div class="d-flex flex-wrap gap-2 justify-content-between">
+          <button id="undoBtn" class="btn btn-outline-secondary" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="التراجع عن آخر تغيير" disabled>
+            <i class="bi bi-arrow-counterclockwise me-1"></i>تراجع
+          </button>
+          <button id="redoBtn" class="btn btn-outline-secondary" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="إعادة آخر تراجع" disabled>
+            <i class="bi bi-arrow-clockwise me-1"></i>إعادة
+          </button>
+          <button id="clearBtn" class="btn btn-outline-danger" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="مسح النص الأصلي والناتج">
+            <i class="bi bi-eraser me-1"></i>مسح
+          </button>
+          <button id="saveBtn" class="btn btn-dark" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="حفظ الناتج في القائمة">
+            <i class="bi bi-bookmark-plus me-1"></i>حفظ
+          </button>
+          <button id="copyBtn" class="btn btn-secondary" type="button" data-bs-toggle="tooltip" data-bs-placement="top" title="نسخ الناتج إلى الحافظة">
+            <i class="bi bi-clipboard me-1"></i>نسخ
+          </button>
+        </div>
+      </div>
+
+      <!-- قسم النصوص المحفوظة -->
+      <div class="mt-4">
+        <h2 class="h5" data-bs-toggle="tooltip" data-bs-placement="top" title="كل النصوص التي تم حفظها">
+          <i class="bi bi-archive-fill me-1"></i>النصوص المحفوظة
+        </h2>
+
+        <!--
+          يتم تعبئة هذه القائمة ديناميكيًا عبر JavaScript
+          من localStorage.
+        -->
+        <ul id="savedList" class="list-group" aria-label="قائمة النصوص المحفوظة" data-bs-toggle="tooltip" data-bs-placement="top" title="العناصر المحفوظة تظهر هنا"></ul>
+      </div>
+    </div>
+
+    <!-- Footer: حقوق النشر ومعلومة التطوير -->
+    <footer class="text-center mt-5 py-4 border-top border-secondary" data-bs-toggle="tooltip" data-bs-placement="top" title="معلومات حقوق المشروع">
+      <p class="text-muted small mb-0"><i class="bi bi-person-badge me-1"></i>تم التطوير بواسطة : <strong>الدسوقي الخولي</strong></p>
+      <p class="text-muted small mt-2"><i class="bi bi-shield-check me-1"></i>© 2026 HarfX - جميع الحقوق محفوظة</p>
+    </footer>
+
+    <!-- Toast: إشعار نجاح النسخ -->
+    <div class="position-fixed bottom-0 end-0 p-3">
+      <div id="toast" class="toast text-bg-success border-0" role="status" aria-live="polite">
+        <div class="d-flex">
+          <div class="toast-body"><i class="bi bi-check-circle me-1"></i>تم النسخ بنجاح</div>
+          <button
+            class="btn-close btn-close-white me-2 m-auto"
+            data-bs-dismiss="toast"
+            aria-label="إغلاق"
+            data-bs-toggle="tooltip"
+            data-bs-placement="top"
+            title="إغلاق الإشعار"
+          ></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap JS bundle: مطلوب للـ tooltip/toast والمكونات التفاعلية -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- منطق المشروع -->
+    <script src="js/harfx.js"></script>
+  </body>
+</html>
